@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation</title>
+
+    <style>
+    .html-box,
+    .css-box,
+    .js-box,
+    .react-box {
+        height: 100px;
+        width: 100px;
+        color: white;
+        text-align: center;
+        line-height: 100px;
+        position: absolute;
+        animation: move 4s ease-out infinite;
+        z-index: 3;
+    }
+
+    .html-box {
+        animation-delay: 0s;
+        background-color: Red;
+    }
+
+    .css-box {
+        animation-delay: 1s;
+        background-color: Blue;
+    }
+
+    .js-box {
+        animation-delay: 2s;
+        background-color: Green;
+    }
+
+    .react-box {
+        animation-delay: 3s;
+        background-color: Yellow;
+    }
+    
+    .center-box {
+        height: 100px;
+        width: 150px;
+        background-color: black;
+        color: white;
+        text-align: center;
+        line-height: 100px;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation: blink 1s infinite;
+        z-index: 2;
+    }
+
+    .background-text {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        font-size: 290%;
+        animation: updown 2s infinite;
+        z-index: 1;
+    }
+
+    .audio-player {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform:translateX(-50%);
+        z-index: 10;
+    }
+
+    @keyframes move {
+        0% {
+            transform: translate( 0, 0);
+        }
+
+        25% {
+            transform: translate(calc(100vw - 100px), 0);
+        }
+
+        50% {
+            transform: translate(calc(100vw - 100px), calc(100vh - 100px));
+        }
+
+        75% {
+            transform: translate(0, calc(100vh - 100px));
+        }
+
+        100% {
+            transform: translate(0, 0);
+        }
+    }
+
+    @keyframes blink {
+        0% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes updown {
+
+        0% {
+            transform:translate(-50%,-50%);
+        }
+
+        50% {
+            transform:translate(-50%,-70%);
+        }
+
+        100% {
+            transform:translate(-50%, -50%);
+        }
+
+    }
+
+</style>
+</head>
+
+<body>
+    <div>
+        <div class="html-box">HTML</div>
+        <div class="css-box">CSS</div>
+        <div class="js-box">JS</div>
+        <div class="react-box">REACT</div>
+    </div>
+
+        <div class="center-box" id="center-box">HTML</div>
+
+        <p class="background-text">HTML, CSS, JS, React are core building blocks of modern web development. HTML (HyperText Markup Language) provides the structure of a webpage, defining elements like headings, paragraphs, images, and links. CSS (Cascading Style Sheets) is used to style and visually enhance these elements, controlling layout, colors, fonts, and responsiveness. JS(JavaScript) adds interactivity and dynamic behavior, enabling features like form validation, animations, and real-time updates. React is a popular JavaScript library developed by Facebook for building fast, reusable, and component-based user interfaces. It uses JSX (JavaScript XML), which allows developers to write HTML-like syntax directly in JavaScript, making UI development more intuitive. Together, these technologies form a powerful stack for creating responsive, interactive, and maintainable web applications.</p>
+
+        <audio class="audio-player" controls>
+            <source src="audio.mp3" type="audio/mpeg">
+        </audio>
+    
+    <script>
+        let names= ["HTML" , "CSS" , "JS" , "REACT"];
+        let i = 0;
+
+        setInterval(function () {
+            i++;
+            if(i == names.length) {
+                i = 0;
+            }
+
+            document.getElementById("center-box").innerHTML = names[i];
+        }, 1000);
+    </script>
+</body>
+</html>

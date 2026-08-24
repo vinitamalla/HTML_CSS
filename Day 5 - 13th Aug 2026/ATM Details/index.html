@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATM Details</title>
+  </head>
+  <style>
+    body {
+      margin: 0;
+    }
+    .table-section,
+    .card-section {
+      font-family: Arial, sans-serif;
+      min-height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(15, 39, 78, 0.12);
+      width: min(420px, calc(100% - 32px));
+      padding: 32px;
+    }
+
+    .card h1 {
+      margin: 0 0 18px;
+      font-size: 1.4rem;
+      color: #162447;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 150px;
+    }
+    .exp-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    input,
+    select {
+      width: 100%;
+      height: 34px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      padding: 0 10px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 16px;
+      background: blue;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      height: 38px;
+      cursor: pointer;
+    }
+    table {
+      border-collapse: collapse;
+      width: 600px;
+      margin: 20px auto;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    th,
+    td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+  </style>
+  <body>
+    <main>
+      <section class="card-section">
+        <form type="submit" class="card">
+          <label for="card-name">Card Number</label>
+          <input type="text" id="card-name" name="card-name" required />
+          <label for="card-holder">Card Holder</label>
+          <input type="text" id="card-holder" name="card-holder" required />
+          <div class="row">
+            <div class="field">
+              <label for="exp-month">Expiration Date</label>
+              <div class="exp-row">
+                <select name="exp-month" required>
+                  <option value="">Month</option>
+                  <option value="01">January</option>
+                  <option value="02">February</option>
+                  <option value="03">March</option>
+                  <option value="04">April</option>
+                  <option value="05">May</option>
+                  <option value="06">June</option>
+                  <option value="07">July</option>
+                  <option value="08">August</option>
+                  <option value="09">September</option>
+                  <option value="10">October</option>
+                  <option value="11">November</option>
+                  <option value="12">December</option>
+                </select>
+                <select name="exp-year" required>
+                  <option value="">Year</option>
+                  <option value="2024">2024</option>
+                  <option value="2025">2025</option>
+                  <option value="2026">2026</option>
+                  <option value="2027">2027</option>
+                  <option value="2028">2028</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cvv">CVV</label>
+              <input type="number" id="cvv" name="cvv" required />
+            </div>
+          </div>
+
+          <button type="submit">Submit</button>
+        </form>
+      </section>
+    </main>
+    <section class="table-section">
+      <table>
+        <thead>
+          <tr>
+            <th>Card Number</th>
+            <th>Card Holder</th>
+            <th>Expiration Date</th>
+            <th>CVV</th>
+          </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+      </table>
+    </section>
+    <script>
+        const form = document.querySelector('form');
+        const tableBody = document.querySelector('tbody');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const cardNumber = form.querySelector('[name="card-name"]').value;
+            const cardHolder = form.querySelector('[name="card-holder"]').value;
+            const expMonth = form.querySelector('[name="exp-month"]').value;
+            const expYear = form.querySelector('[name="exp-year"]').value;
+            const cvv = form.querySelector('[name="cvv"]').value;
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${cardNumber}</td>
+                <td>${cardHolder}</td>
+                <td>${expMonth}/${expYear}</td>
+                <td>${cvv}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+    </script>
+  </body>
+</html>
+ 

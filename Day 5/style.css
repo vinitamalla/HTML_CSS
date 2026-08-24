@@ -1,0 +1,173 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #dff5ef;
+    color: #202124;
+    line-height: 1.6;
+}
+
+.page {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 18px 50px;
+}
+
+/*-----HEADER-----*/
+
+.header {
+    background: liner-gradient(135deg, #0c8d64, #2cbe94);
+    min-height: 175px;
+    border-radius: 18px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items:center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+}
+
+.logo-symbol {
+    font-size: 60p;
+    transform: rotation(-20deg);
+}
+
+.logo-area h1 {
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.logo-area p {
+    font-size: 16px;
+    font-style: italic;
+}
+
+/*-----CARDS-----*/
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 35px 52px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    border-top: 5px solid transparent;
+}
+
+.intro {
+    border-top-color: #12a879;
+}
+
+.intro h2 {
+    font-size: 46px;
+    line-height: 1.25;
+    margin-bottom: 35px;
+}
+
+.card p {
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    font-size: 25px;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+
+}
+
+label span,
+h3 span {
+    color: #d93025;
+}
+
+/*-----COURSE LIST-----*/
+
+.course-list {
+    padding-left: 40px;
+    margin: 25px 0;
+}
+
+.course-list li {
+    font-size: 18px;
+    margin: 7px 0;
+}
+
+.note {
+    margin-top: 30px;
+}
+
+/*-----INPUTS-----*/
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select {
+    width: 100%
+    border: none;
+    border-bottom: 2px solid #d5d5d5;
+    padding: 15px 2px;
+    font-size: 18px;
+    outline: none;
+    background: transparent;
+    color: #333;
+}
+
+input[type="text"] : focus,
+input[type="email"] : focus,
+input[type="tel"] : focus,
+select: focus {
+    border-bottom-color: #159d75;
+}
+
+select {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    color: #555;
+}
+
+/*-----RADIO-----*/
+.radio-option,
+.checkbox-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    font-size: 19px;
+    font-weight: 400;
+    margin: 25px 0;
+    cursor: pointer;
+    color: #222
+}
+
+.radio-option input,
+.checkbox-option input {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    margin-tap: 3px;
+    accent-color: #129c73;
+}
+
+.radio-option span {
+    font-size: 18px;
+    color: #222; /* removes red color */
+    font-weight: 500;
+}

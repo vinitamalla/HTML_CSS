@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation</title>
+    <style>
+            .html-box,
+            .css-box,
+            .js-box,
+            .react-box {
+                height: 100px;
+                width: 100px;
+                color: white;
+                text-align: center;
+                position: absolute;
+                animation: move 4s ease-out infinite;
+               }
+
+            .html-box {
+                animation-delay: 0s;
+                background-color: red;
+                top: 20px;
+                z-index: 10px;
+                left: 50px;`
+            }
+
+            .css-box {
+                animation-delay: 1s;
+                background-color: green;
+            }
+
+            .js-box{
+                animation-delay: 2s;
+                background-color: Blue;
+            }
+
+            .react-box{
+                animation-delay: 3s;
+                background-color: yellow;
+            }
+
+            .container {
+                height: 100vh;
+                background-color: grey;
+                position:relative;
+            }
+
+            .sub-container {
+                padding: 25px;
+                margin: 25px;
+                background-color: blue;
+            }
+
+        
+        @keyframes move {
+            0% {
+                transform:translate(0, 0);
+            }
+
+            25% { 
+                transform:translate(calc(100vw - 100px), 0);
+            }
+
+            50% {
+                transform:translate(calc(100vw - 100px), calc(100vh - 100px));
+            }
+
+            75% {
+                transform:translate(0, calc(100vh - 100px));
+            }
+
+            100% {
+                transform:translate(0, 0);
+            }
+        }
+    </style> 
+
+</head>
+
+<body>
+    <div class="container"> 
+        <div class="sub-container">
+        <div class="html-box">HTML</div>
+        <div class="css-box">CSS</div>
+        <div class="js-box">JS</div>
+        <div class="react-box">React</div>
+        </div>
+
+    </div>
+</body>
+</html>
